@@ -36,9 +36,9 @@ Argo CD (k8s controller):
 
 Step 1: Launch ec2 instance. t2.large since this project is resource heavy<br>
 
-Step 2: Choose an application to deploy. Ex: https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero/tree/main/java-maven-sonar-argocd-helm-k8s/spring-boot-app<br>
+step 2: Choose an application to deploy. Ex: https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero/tree/main/java-maven-sonar-argocd-helm-k8s/spring-boot-app<br>
 
-Step 3: Install and configure jenkins on ec2<br>
+step 3: Install and configure jenkins on ec2<br>
 $ sudo apt update<br>
 $ sudo apt install openjdk-21-jre<br>
 $ java -version<br>
@@ -55,3 +55,4 @@ install suggested plugins on jenkins<br>
 jenkins now configured and ready for use<br>
 ![jenkins](jenkins-setup.png)
 
+step 4: create a pipeline on jenkins

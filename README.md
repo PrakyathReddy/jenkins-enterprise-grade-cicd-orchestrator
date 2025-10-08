@@ -34,8 +34,24 @@ Argo CD (k8s controller):
 
 ## Detailed steps followed
 
-Step 1: Launch ec2 instance. t2.large since this project is resource heavy
+Step 1: Launch ec2 instance. t2.large since this project is resource heavy<br>
 
-Step 2: Choose an application to deploy. Ex: https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero/tree/main/java-maven-sonar-argocd-helm-k8s/spring-boot-app
+Step 2: Choose an application to deploy. Ex: https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero/tree/main/java-maven-sonar-argocd-helm-k8s/spring-boot-app<br>
 
-Step 3: 
+Step 3: Install and configure jenkins on ec2<br>
+$ sudo apt update<br>
+$ sudo apt install openjdk-21-jre<br>
+$ java -version<br>
+$ curl -fsSL https://pkg.jenkins.io/debian/jenkins.io-2023.key | sudo tee \<br>
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null<br>
+$ echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \<br>
+  https://pkg.jenkins.io/debian binary/ | sudo tee \<br>
+  /etc/apt/sources.list.d/jenkins.list > /dev/null<br>
+$ sudo apt update<br>
+$ sudo apt install jenkins<br>
+open up port 8080 on the ec2 instance by adding inbound rule<br>
+verify jenkins accessible on port 8080 - http:///<ec-2-instance-public-ip/>:8080<br>
+install suggested plugins on jenkins<br>
+jenkins now configured and ready for use<br>
+![jenkins](jenkins-setup.png)
+

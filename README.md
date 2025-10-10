@@ -40,7 +40,7 @@ step 2: Choose an application to deploy. Ex: https://github.com/iam-veeramalla/J
 
 step 3: Install and configure jenkins on ec2<br>
 $ sudo apt update<br>
-$ sudo apt install openjdk-21-jre<br>
+$ sudo apt install openjdk-17-jdk -y<br>
 $ java -version<br>
 $ curl -fsSL https://pkg.jenkins.io/debian/jenkins.io-2023.key | sudo tee \<br>
   /usr/share/keyrings/jenkins-keyring.asc > /dev/null<br>
@@ -55,4 +55,25 @@ install suggested plugins on jenkins<br>
 jenkins now configured and ready for use<br>
 ![jenkins](jenkins-setup.png)
 
-step 4: create a pipeline on jenkins
+step 4: create a "pipeline from SCM" on jenkins
+configured git source, but nothing to deploy yet
+![git-source](git-source.png)
+
+step 5: use docker containers as agents for jenkins pipeline
+install "docker pipeline" plugin
+we don't need to install plugin for maven as we can just use a docker image
+install "sonarqube scanner"
+
+step 6: install and configure sonarqube server on ec2 instance
+$ sudo apt update
+$ sudo apt install unzip -y
+$ sudo adduser sonarqube
+$ sudo 
+$ wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
+$ unzip *
+$ chown -R sonarqube:sonarqube /opt/sonarqube
+$ chmod -R 775 /opt/sonarqube
+$ cd /opt/sonarqube/bin/linux-x86-64
+$ ./sonar.sh start
+
+![sonarqube](sonarqube.png)

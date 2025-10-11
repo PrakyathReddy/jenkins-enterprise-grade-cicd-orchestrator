@@ -108,3 +108,5 @@ $ minikube start --memory=4098 --driver=docker
 step 10: install ArgoCD using operator
 Ref: https://operatorhub.io/operator/argocd-operator
 click on "install" for steps
+
+step 11: create jenkins pipeline

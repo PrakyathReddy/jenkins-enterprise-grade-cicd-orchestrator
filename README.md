@@ -162,3 +162,7 @@ spring-boot-app-fb7869bd9-8kkvv              1/1     Running   0          4m51s 
 spring-boot-app-fb7869bd9-lkdfj              1/1     Running   0          4m51s <br>
 
 ----- *** -----
+
+### Backup jenkins configuration to S3 bucket
+
+![s3-backup](s3-backup.png)

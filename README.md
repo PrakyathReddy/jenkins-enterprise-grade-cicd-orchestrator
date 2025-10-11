@@ -68,12 +68,24 @@ step 6: install and configure sonarqube server on ec2 instance
 $ sudo apt update
 $ sudo apt install unzip -y
 $ sudo adduser sonarqube
-$ sudo 
-$ wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
-$ unzip *
-$ chown -R sonarqube:sonarqube /opt/sonarqube
-$ chmod -R 775 /opt/sonarqube
-$ cd /opt/sonarqube/bin/linux-x86-64
-$ ./sonar.sh start
+$ sudo mkdir /opt/sonarqube
+$ cd /opt
+$ sudo wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
+$ sudo unzip sonarqube-10.4.1.88267.zip
+$ sudo mv sonarqube-10.4.1.88267/* /opt/sonarqube/
+$ sudo chown -R sonarqube:sonarqube /opt/sonarqube
+$ sudo chmod -R 775 /opt/sonarqube
+
+# CRITICAL: Must run as sonarqube user, NOT root
+$ sudo -u sonarqube /opt/sonarqube/bin/linux-x86-64/sonar.sh start
+
+Ref: https://www.digitalocean.com/community/tutorials/how-to-ensure-code-quality-with-sonarqube-on-ubuntu-18-04
 
 ![sonarqube](sonarqube.png)
+
+step 7: authenticate jenkins with Sonar
+Sonarqube login > my account > security > generate Global Analysis token
+Jenkins login > Manage jenkins > configure credentials > system > global credentials > add credentials > kind: Secret text
+
+![sonar-creds](sonar-creds.png)
+

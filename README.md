@@ -89,3 +89,15 @@ Jenkins login > Manage jenkins > configure credentials > system > global credent
 
 ![sonar-creds](sonar-creds.png)
 
+step 8: install docker
+$ sudo apt update
+$ sudo apt install docker.io
+
+grant jenkins user and ubuntu user access to docker deamon
+$ sudo su -
+$ usermod -aG docker jenkins
+$ usermod -aG docker ubuntu
+$ systemctl restart docker
+
+restart jenkins: http:///<ec2-public-ip/>:8080/restart
+

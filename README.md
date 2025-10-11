@@ -110,3 +110,5 @@ Ref: https://operatorhub.io/operator/argocd-operator
 click on "install" for steps
 
 step 11: create jenkins pipeline
+add credentials using manage jenkins for dockerhub and github token
+

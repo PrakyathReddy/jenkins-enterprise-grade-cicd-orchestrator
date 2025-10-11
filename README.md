@@ -101,3 +101,7 @@ $ systemctl restart docker
 
 restart jenkins: http:///<ec2-public-ip/>:8080/restart
 
+step 9: install and start local k8s cluster using minikube 
+$ brew install minikube
+$ minikube start --memory=4098 --driver=docker
+

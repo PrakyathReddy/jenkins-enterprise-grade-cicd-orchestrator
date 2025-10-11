@@ -1,4 +1,4 @@
-FROM adoptopenjdk/openjdk11:alpine-jre
+FROM openjdk:17-jre-slim
 
 # artifact path
 ARG artifact=target/spring-boot-web.jar

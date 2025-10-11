@@ -36,7 +36,7 @@ pipeline {
 
         stage('Build and push Docker image') {
             environment {
-                DOCKER_IMAGE = "abhishekf5/ultimate-cicd:${BUILD_NUMBER}"
+                DOCKER_IMAGE = "prakyathreddy/spring-boot-app:${BUILD_NUMBER}"
                 // DOCKERFILE_LOCATION = "spring-boot-app/Dockerfile"
                 REGISTRY_CREDENTIALS = credentials('docker-cred')
             }

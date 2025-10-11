@@ -82,13 +82,41 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'github', variable: 'GITHUB_TOKEN')]) {
                     sh '''
+                    echo "=== UPDATING DEPLOYMENT FILE ==="
+                    
+                    # Configure Git properly
                     git config --global user.email "prakyath.reddy@outlook.com"
                     git config --global user.name "PrakyathReddy"
+                    
+                    # Ensure we're on main branch (fix detached HEAD)
+                    git checkout main || git checkout -b main
+                    
+                    # Check current image tag in deployment file
+                    echo "Current deployment file content:"
+                    cat spring-boot-app-manifests/deployment.yaml | grep "image:"
+                    
+                    # Update the image tag (using more flexible pattern)
                     BUILD_NUMBER=${BUILD_NUMBER}
-                    sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" spring-boot-app-manifests/deployment.yaml
+                    sed -i "s|image: prakyathreddyk/spring-boot-app:.*|image: prakyathreddyk/spring-boot-app:${BUILD_NUMBER}|g" spring-boot-app-manifests/deployment.yaml
+                    
+                    # Verify the change
+                    echo "Updated deployment file content:"
+                    cat spring-boot-app-manifests/deployment.yaml | grep "image:"
+                    
+                    # Check if there are actually changes to commit
+                    if git diff --quiet spring-boot-app-manifests/deployment.yaml; then
+                        echo "No changes detected in deployment file"
+                        exit 0
+                    fi
+                    
+                    # Add and commit changes
                     git add spring-boot-app-manifests/deployment.yaml
                     git commit -m "Updated image to version ${BUILD_NUMBER}"
+                    
+                    # Push changes
                     git push https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git HEAD:main
+                    
+                    echo "=== DEPLOYMENT FILE UPDATED SUCCESSFULLY ==="
                     '''
                 }   
             }

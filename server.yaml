@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2025-10-11T12:04:57Z"
+  labels:
+    app.kubernetes.io/component: server
+    app.kubernetes.io/managed-by: example-argocd
+    app.kubernetes.io/name: example-argocd-server
+    app.kubernetes.io/part-of: argocd
+  name: example-argocd-server
+  namespace: default
+  ownerReferences:
+  - apiVersion: argoproj.io/v1beta1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ArgoCD
+    name: example-argocd
+    uid: fdd775bb-27ca-4ed3-8697-e9fb94438e6e
+  resourceVersion: "29550"
+  uid: cb6e03fe-a384-42b1-b2b5-cc2f71d2ac63
+spec:
+  clusterIP: 10.98.148.217
+  clusterIPs:
+  - 10.98.148.217
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8080
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app.kubernetes.io/name: example-argocd-server
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

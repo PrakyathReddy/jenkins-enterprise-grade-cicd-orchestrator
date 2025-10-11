@@ -115,3 +115,50 @@ add credentials using manage jenkins for dockerhub and github token
 ![pipeline](pipeline.png)
 
 Deployment.yaml file successfully updated with latest image tag
+
+step 12: create ArgoCD controller 
+Ref: https://argocd-operator.readthedocs.io/en/latest/usage/basics/
+on local machine, or where minikube is running:
+create manifest file using above above template
+
+jenkins-enterprise-grade-cicd-orchestrator $ vi argocd-basic.yaml
+jenkins-enterprise-grade-cicd-orchestrator $ k apply -f argocd-basic.yaml 
+Warning: ArgoCD v1alpha1 version is deprecated and will be converted to v1beta1 automatically. Moving forward, please use v1beta1 as the ArgoCD API version.
+argocd.argoproj.io/example-argocd created
+
+                                                                                                                      
+jenkins-enterprise-grade-cicd-orchestrator $ k get svc
+NAME                            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)             AGE
+example-argocd-metrics          ClusterIP   10.99.186.121    <none>        8082/TCP            2m26s
+example-argocd-redis            ClusterIP   10.100.11.130    <none>        6379/TCP            2m26s
+example-argocd-repo-server      ClusterIP   10.101.87.166    <none>        8081/TCP,8084/TCP   2m26s
+example-argocd-server           ClusterIP   10.98.148.217    <none>        80/TCP,443/TCP      2m26s
+example-argocd-server-metrics   ClusterIP   10.111.167.222   <none>        8083/TCP            2m26s
+kubernetes                      ClusterIP   10.96.0.1        <none>        443/TCP             10h
+
+jenkins-enterprise-grade-cicd-orchestrator $ k get pods
+NAME                                         READY   STATUS    RESTARTS   AGE
+example-argocd-application-controller-0      1/1     Running   0          2m30s
+example-argocd-redis-5d776d4f6b-lrs4g        1/1     Running   0          2m31s
+example-argocd-repo-server-d856ddbc5-xpjdg   1/1     Running   0          2m31s
+example-argocd-server-6d4c4b6c78-wnw62       1/1     Running   0          2m31s
+
+$ k edit svc example-argocd-server
+change type from clusterIP to NodePort
+
+$ minikube service example-argocd-server
+https://127.0.0.1:64853/
+username: admin
+password is stored as secret called example-argocd-cluster
+
+![argocd](argocd.png)
+
+step 13: login to ArgoCD and create new application
+Provide repo url, path to deployment.yaml file
+
+![argocd-completed](argocd-complete.png)
+
+spring-boot-app-fb7869bd9-8kkvv              1/1     Running   0          4m51s
+spring-boot-app-fb7869bd9-lkdfj              1/1     Running   0          4m51s
+
+----- *** -----

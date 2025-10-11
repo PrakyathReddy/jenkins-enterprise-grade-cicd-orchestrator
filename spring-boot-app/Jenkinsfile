@@ -2,25 +2,17 @@ pipeline {
     agent {
         docker {
             image 'maven:3.8-openjdk-17'
-            args '--user root -v /var/run/docker.sock:/var/run/docker.sock --entrypoint=""' // mount docker socket and disable entrypoint
+            args '--user root -v /var/run/docker.sock:/var/run/docker.sock' // mount docker socket and disable entrypoint
         }
-    }
-
-    options {
-        // Clean workspace before build
-        skipDefaultCheckout(true)
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                // Clean workspace and checkout fresh copy
-                deleteDir()
                 checkout scm
                 sh '''
-                    echo "Workspace cleaned and fresh checkout completed"
-                    ls -la
+                    ls -ltr
                     pwd
                 '''
             }

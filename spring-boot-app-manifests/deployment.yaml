@@ -16,6 +16,6 @@ spec:
     spec:
       containers: 
         - name: spring-boot-app
-          image: prakyathreddyk/spring-boot-app:4
+          image: prakyathreddyk/spring-boot-app:5
           ports:
             - containerPort: 8080

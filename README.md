@@ -113,3 +113,5 @@ step 11: create jenkins pipeline
 add credentials using manage jenkins for dockerhub and github token
 
 ![pipeline](pipeline.png)
+
+Deployment.yaml file successfully updated with latest image tag

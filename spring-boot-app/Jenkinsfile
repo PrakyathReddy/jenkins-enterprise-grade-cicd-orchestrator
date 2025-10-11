@@ -91,6 +91,14 @@ pipeline {
                     # Ensure we're on main branch (fix detached HEAD)
                     git checkout main || git checkout -b main
                     
+                    # Pull the latest changes to avoid conflicts
+                    echo "Pulling latest changes from remote..."
+                    git pull https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git main || {
+                        echo "Pull failed, trying to fetch and reset..."
+                        git fetch https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git main
+                        git reset --hard FETCH_HEAD
+                    }
+                    
                     # Check current image tag in deployment file
                     echo "Current deployment file content:"
                     cat spring-boot-app-manifests/deployment.yaml | grep "image:"
@@ -113,7 +121,7 @@ pipeline {
                     git add spring-boot-app-manifests/deployment.yaml
                     git commit -m "Updated image to version ${BUILD_NUMBER}"
                     
-                    # Push changes
+                    # Push changes with force (since we synced with remote)
                     git push https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git HEAD:main
                     
                     echo "=== DEPLOYMENT FILE UPDATED SUCCESSFULLY ==="

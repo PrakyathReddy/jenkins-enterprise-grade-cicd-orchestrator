@@ -6,13 +6,25 @@ pipeline {
         }
     }
 
+    options {
+        // Clean workspace before build
+        skipDefaultCheckout(true)
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                sh 'echo passed'
-                // git branch: 'main', url: 'https://github.com/PrakyathReddy/jenkins-enterprise-grade-cicd-orchestrator'
+                // Clean workspace and checkout fresh copy
+                deleteDir()
+                checkout scm
+                sh '''
+                    echo "Workspace cleaned and fresh checkout completed"
+                    ls -la
+                    pwd
+                '''
             }
+        }
         }
 
         stage('Build and test') {

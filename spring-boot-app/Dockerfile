@@ -1,4 +1,4 @@
-FROM openjdk:17-jre-slim
+FROM maven:3.8-openjdk-17
 
 # artifact path
 ARG artifact=target/spring-boot-web.jar
